@@ -1,9 +1,15 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_file
 import os
 from google import genai
 from google.genai import types
 
 app = Flask(__name__)
+
+# പ്രധാന പേജ് (index.html) തുറക്കുമ്പോൾ കാണിക്കാൻ
+@app.route('/')
+def home():
+    html_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'index.html')
+    return send_file(html_path)
 
 @app.route('/api/chat', methods=['POST'])
 def chat():
